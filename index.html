@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKYZHYK — питьевая вода</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#home">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2C16 2 6 14 6 21a10 10 0 0 0 20 0C26 14 16 2 16 2Z"
+                fill="url(#drop)"/>
+          <path d="M11.5 20.5c0 3 1.8 5.2 4.5 6-4.5.4-7-2.4-7-5.5 0-1.6.8-3.6 1.9-5.6-.4 2.2.6 4 0.6 5.1Z"
+                fill="#ffffff" opacity=".55"/>
+          <defs>
+            <linearGradient id="drop" x1="6" y1="6" x2="26" y2="28">
+              <stop offset="0" stop-color="#4FC3F7"/>
+              <stop offset="1" stop-color="#1565C0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo__text">SKYZHYK</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a class="nav__link" href="#home">Главная</a>
+        <a class="nav__link" href="#water">Вода</a>
+        <a class="nav__link" href="#about">О бренде</a>
+        <a class="nav__link" href="#contacts">Контакты</a>
+      </nav>
+
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Открыть корзину">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M7 4h-2a1 1 0 0 0 0 2h1.2l2.5 10.2A2 2 0 0 0 10.6 18h8.1a1 1 0 0 0 0-2h-8.1l-.4-1.7h8.2a1 1 0 0 0 .97-.76l1.6-6.5A1 1 0 0 0 20 6.5H8.8l-.5-2A1 1 0 0 0 7.3 4Z" fill="currentColor"/>
+          <circle cx="10" cy="21" r="1.6" fill="currentColor"/>
+          <circle cx="18" cy="21" r="1.6" fill="currentColor"/>
+        </svg>
+        <span class="cart-btn__count" id="cartCount" hidden>0</span>
+      </button>
+
+      <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ПЕРВЫЙ ЭКРАН -->
+  <section class="hero" id="home">
+    <div class="container hero__inner">
+      <p class="hero__tag">Питьевая вода высшей категории</p>
+      <h1 class="hero__title">Вода, какая бывает<br>только в горах</h1>
+      <p class="hero__offer">
+        SKYZHYK — природная питьевая вода из глубоких артезианских скважин.
+        Мягкий минеральный баланс, естественная чистота и доставка до двери.
+      </p>
+      <a class="btn btn--primary hero__cta" href="#water">Купить</a>
+
+      <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 64C240 16 480 8 720 48s480 56 720 8v64H0Z" fill="#ffffff"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ПОЧЕМУ НАША ВОДА -->
+  <section class="benefits section">
+    <div class="container">
+      <h2 class="section__title">Почему наша вода</h2>
+      <p class="section__subtitle">Четыре причины выбрать SKYZHYK</p>
+
+      <div class="benefits__grid">
+        <article class="benefit-card">
+          <div class="benefit-card__icon">
+            <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+              <path d="M24 6C24 6 12 20 12 29a12 12 0 0 0 24 0C36 20 24 6 24 6Z" fill="#81D4FA"/>
+              <path d="M19 29a5 5 0 0 0 5 5" stroke="#1565C0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Природная чистота</h3>
+          <p>Вода проходит многоступенчатую фильтрацию, сохраняя естественный состав.</p>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-card__icon">
+            <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+              <circle cx="24" cy="24" r="16" fill="#4FC3F7"/>
+              <path d="M17 24h14M17 24l5-5M17 24l5 5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M31 28l-5 5M31 28h-5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+            </svg>
+          </div>
+          <h3>Сбалансированный состав</h3>
+          <p>Мягкий минеральный баланс — вода приятна на вкус и подходит для ежедневного питья.</p>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-card__icon">
+            <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+              <rect x="8" y="14" width="26" height="18" rx="3" fill="#81D4FA"/>
+              <path d="M34 20h5l3 6v6h-8Z" fill="#4FC3F7"/>
+              <circle cx="16" cy="35" r="4" fill="#1565C0"/>
+              <circle cx="32" cy="35" r="4" fill="#1565C0"/>
+            </svg>
+          </div>
+          <h3>Быстрая доставка</h3>
+          <p>Привозим в день заказа по городу и области — свежая вода без ожидания.</p>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-card__icon">
+            <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+              <path d="M24 42c-8 0-14-6-14-14 0-9 10-16 14-24 4 8 14 15 14 24 0 8-6 14-14 14Z" fill="none" stroke="#1565C0" stroke-width="2.5"/>
+              <path d="M17 28c2 3 5 5 7 5s5-2 7-5" stroke="#4FC3F7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Эко-упаковка</h3>
+          <p>Бутылки из перерабатываемого пластика — забота о природе вместе с нами.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАТАЛОГ -->
+  <section class="catalog section section--tinted" id="water">
+    <div class="container">
+      <h2 class="section__title">Наша вода</h2>
+      <p class="section__subtitle">Выберите удобный объём — от маленькой бутылки до кулера</p>
+
+      <div class="catalog__grid" id="catalogGrid">
+        <!-- карточки товаров рисует script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- КОРЗИНА -->
+  <section class="cart section" id="cart">
+    <div class="container cart__inner">
+      <h2 class="section__title">Корзина</h2>
+
+      <div class="cart__empty" id="cartEmpty">
+        <p>Пока пусто. Добавьте воду из каталога — она появится здесь.</p>
+        <a class="btn btn--ghost" href="#water">Перейти к воде</a>
+      </div>
+
+      <div class="cart__body" id="cartBody" hidden>
+        <ul class="cart__list" id="cartList"><!-- позиции добавляет script.js --></ul>
+
+        <div class="cart__footer">
+          <div class="cart__total">
+            Итого: <span id="cartTotal">0 ₽</span>
+          </div>
+          <button class="btn btn--primary" id="checkoutBtn" type="button">Оформить</button>
+        </div>
+
+        <p class="cart__success" id="cartSuccess" hidden>
+          Заказ оформлен! Мы свяжемся с вами для подтверждения доставки.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- О БРЕНДЕ -->
+  <section class="about section section--tinted" id="about">
+    <div class="container about__inner">
+      <div class="about__text">
+        <h2 class="section__title">О бренде</h2>
+        <p>
+          SKYZHYK — это история о воде, которую хочется пить каждый день.
+          Мы добываем воду из скважины глубиной более 100 метров и бережно
+          доводим её до вас: без лишней обработки, с естественным вкусом.
+        </p>
+        <p>
+          Название бренда — это небо над головой: чистое, лёгкое, прозрачное.
+          Таким мы видим и нашу воду.
+        </p>
+      </div>
+      <div class="about__visual">
+        <svg viewBox="0 0 260 300" aria-hidden="true">
+          <path d="M90 40h80l-8 20h-64Z" fill="#B3E5FC"/>
+          <path d="M92 60h76l14 190a10 10 0 0 1-10 10H88a10 10 0 0 1-10-10Z" fill="#E1F5FE"/>
+          <path d="M92 60h76l6 78H86Z" fill="#81D4FA" opacity=".6"/>
+          <rect x="86" y="180" width="88" height="80" fill="#fff" opacity=".85"/>
+          <text x="130" y="225" text-anchor="middle" font-family="Arial, sans-serif"
+                font-size="20" font-weight="700" fill="#1565C0" letter-spacing="2">SKYZHYK</text>
+          <text x="130" y="246" text-anchor="middle" font-family="Arial, sans-serif"
+                font-size="11" fill="#4FC3F7">PURIFIED WATER</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК ДОВЕРИЯ -->
+  <section class="trust section">
+    <div class="container">
+      <h2 class="section__title">Нам доверяют</h2>
+
+      <div class="trust__grid">
+        <article class="review-card">
+          <p class="review-card__text">«Заказываю воду на дом уже полгода. Всегда вовремя, всегда свежая — семья довольна».</p>
+          <p class="review-card__author">— [имя клиента], постоянный покупатель</p>
+        </article>
+        <article class="review-card">
+          <p class="review-card__text">«Взяла кулер в офис. Вкус заметно мягче, чем у воды из крана, и коллеги сразу это отметили».</p>
+          <p class="review-card__author">— [имя клиента], офис SKYZHYK</p>
+        </article>
+        <article class="review-card">
+          <p class="review-card__text">«Удобно, что бутылки можно вернуть — и дешевле, и без лишнего мусора».</p>
+          <p class="review-card__author">— [имя клиента], подписчик</p>
+        </article>
+      </div>
+
+      <div class="trust__info">
+        <div class="trust__block">
+          <h3>Доставка</h3>
+          <p>По городу — в день заказа, по области — на следующий день. При заказе от 5 бутылок доставка бесплатная.</p>
+        </div>
+        <div class="trust__block">
+          <h3>Контакты</h3>
+          <p>
+            Телефон: <a href="tel:[номер телефона]">[номер телефона]</a><br>
+            Почта: <a href="mailto:[почта]">[почта]</a><br>
+            Соцсети: [ссылка на Telegram / VK]
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОДВАЛ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__logo">SKYZHYK</span>
+      <p class="footer__note">Чистая вода с небесной лёгкостью.</p>
+      <p class="footer__copy">© 2026 SKYZHYK. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
