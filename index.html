@@ -2,30 +2,36 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ZhykShop — объявления</title>
+  <link rel="icon" href="logo.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="header">
     <div class="container header__inner">
-      <a href="#" class="logo" id="logo">Zhyk<span>Shop</span></a>
       <form class="search" id="searchForm" role="search">
-        <input type="search" id="searchInput" placeholder="Поиск по объявлениям" aria-label="Поиск">
-        <button type="submit" class="btn btn--primary">Найти</button>
+        <a href="#" class="search__logo" id="logo" aria-label="ZhykShop, на главную"><img src="logo.jpg" alt=""></a>
+        <input type="search" id="searchInput" placeholder="Найти товар" aria-label="Поиск" enterkeyhint="search">
+        <button type="button" class="icon-btn" id="cameraBtn" aria-label="Поиск по фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+        <button type="button" class="icon-btn" id="filtersBtn" aria-label="Фильтры" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/><circle cx="9" cy="8" r="2.5"/><circle cx="15" cy="16" r="2.5"/></svg></button>
       </form>
-      <button type="button" class="btn btn--ghost" id="favToggle" aria-pressed="false">
-        ♡ Избранное <span class="badge" id="favCount">0</span>
-      </button>
-      <button type="button" class="btn btn--accent" id="addBtn">+ Подать объявление</button>
+      <div class="bonus" title="Бонусы ZhykShop"><span class="bonus__icon">◆</span> 100</div>
     </div>
   </header>
 
   <main class="container">
+    <div id="catalogView">
     <nav class="categories" id="categories" aria-label="Категории"></nav>
 
+    <div class="promo" id="promo">
+      <strong>Продайте ненужное до Нового года</strong>
+      <span>Подать объявление — бесплатно</span>
+      <button type="button" class="btn" id="promoBtn">Разместить</button>
+    </div>
+
     <div class="layout">
-      <aside class="filters">
+      <aside class="filters" id="filtersPanel" hidden>
         <h2>Фильтры</h2>
         <label>Город
           <select id="cityFilter"><option value="">Все города</option></select>
@@ -36,22 +42,84 @@
         <label>Цена до, ₽
           <input type="number" id="priceTo" min="0">
         </label>
+        <label>Сортировка
+          <select id="sortSelect" aria-label="Сортировка">
+            <option value="new">Сначала новые</option>
+            <option value="cheap">Сначала дешёвые</option>
+            <option value="expensive">Сначала дорогие</option>
+          </select>
+        </label>
         <button type="button" class="btn btn--ghost" id="resetBtn">Сбросить</button>
       </aside>
 
       <section>
         <div class="toolbar">
           <h1 id="resultsTitle">Объявления</h1>
-          <select id="sortSelect" aria-label="Сортировка">
-            <option value="new">Сначала новые</option>
-            <option value="cheap">Сначала дешёвые</option>
-            <option value="expensive">Сначала дорогие</option>
-          </select>
         </div>
         <div class="grid" id="grid"></div>
         <p class="empty" id="emptyState" hidden>Ничего не найдено. Измените фильтры или подайте своё объявление.</p>
       </section>
     </div>
+    </div>
+
+    <section class="page" id="messagesView" hidden>
+      <h1>Сообщения</h1>
+      <div class="chats" id="chatList"></div>
+      <p class="empty" id="noChats">Сообщений пока нет. Откройте объявление и нажмите «Написать».</p>
+    </section>
+
+    <section class="page profile" id="profileView" hidden>
+      <div class="profile__actions">
+        <button type="button" class="icon-btn" id="shareBtn" aria-label="Поделиться"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg></button>
+        <button type="button" class="icon-btn" id="bellBtn" aria-label="Уведомления"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></button>
+        <button type="button" class="icon-btn" id="settingsBtn" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10.5 3h3l.5 2.500 2 1 2.300-1 1.500 2.600-1.900 1.700v2.400l1.900 1.700-1.500 2.600-2.300-1-2 1-.500 2.500h-3L10 16.500l-2-1-2.300 1-1.500-2.600 1.900-1.700V9.800L4.200 8.100l1.500-2.600 2.300 1 2-1z"/></svg></button>
+      </div>
+      <div class="profile__avatars">
+        <img class="avatar" src="logo.jpg" alt="Логотип ZhykShop">
+        <button type="button" class="avatar-add" id="storyBtn" aria-label="Подать объявление">+</button>
+      </div>
+      <button type="button" class="profile__name" id="nameBtn"><span id="profileName">zhykov</span> ›</button>
+
+      <div class="duo">
+        <div class="box">
+          <div class="box__big">0,0 <span class="stars">★★★★★</span></div>
+          <span class="box__sub">Нет отзывов</span>
+        </div>
+        <div class="box">
+          <div class="box__big">— <span class="meter"></span></div>
+          <span class="box__sub">Уровень сервиса</span>
+        </div>
+      </div>
+
+      <button type="button" class="banner banner--year" id="yearBtn">
+        <span class="banner__text"><strong>Подвели итоги года</strong><span>Ваш 2026-й в ZhykShop</span></span>
+        <span class="banner__art" aria-hidden="true">🎁</span>
+      </button>
+      <button type="button" class="banner banner--prize" id="prizeBtn">
+        <span class="banner__text">
+          <strong>Портал призов: <span class="bonus__icon">◆</span> 100</strong>
+          <em>Скоро розыгрыши</em>
+          <span>Выигрывайте призы и получайте промокоды</span>
+        </span>
+        <span class="banner__art" aria-hidden="true">🐲</span>
+      </button>
+
+      <h2>Финансы</h2>
+      <div class="box wallet">
+        <div><div class="box__big">0 ₽</div><span class="box__sub">ZhykShop Кошелёк</span></div>
+        <button type="button" class="btn btn--dark" id="topUpBtn">Пополнить</button>
+      </div>
+      <div class="duo">
+        <div class="box box--bonus"><div class="box__big">0 Б</div><span class="box__sub">1 бонус = 1 ₽</span></div>
+        <div class="box"><div class="box__title">Безопасная сделка</div><span class="box__sub">Скоро</span></div>
+      </div>
+
+      <div id="profileMore"></div>
+
+      <h2 id="myAdsTitle">Мои объявления</h2>
+      <div class="grid" id="myGrid"></div>
+      <p class="empty" id="noMyAds">У вас пока нет объявлений.</p>
+    </section>
   </main>
 
   <footer class="footer">
@@ -68,6 +136,7 @@
     <p class="view__desc" id="viewDesc"></p>
     <div class="modal__actions">
       <button type="button" class="btn btn--primary" id="phoneBtn">Показать телефон</button>
+      <button type="button" class="btn btn--accent" id="writeBtn">Написать</button>
       <button type="button" class="btn btn--danger" id="deleteBtn" hidden>Удалить</button>
     </div>
   </dialog>
@@ -101,6 +170,63 @@
       <button type="submit" class="btn btn--accent">Опубликовать</button>
     </form>
   </dialog>
+
+  <!-- Переписка -->
+  <dialog class="modal" id="chatModal">
+    <button type="button" class="modal__close" data-close aria-label="Закрыть">×</button>
+    <h2 id="chatTitle"></h2>
+    <div class="chat" id="chatMessages"></div>
+    <form class="chat__form" id="chatForm">
+      <input name="text" placeholder="Ваше сообщение" maxlength="500" required autocomplete="off">
+      <button type="submit" class="btn btn--primary">Отправить</button>
+    </form>
+  </dialog>
+
+  <!-- Настройки профиля -->
+  <dialog class="modal" id="settingsModal">
+    <button type="button" class="modal__close" data-close aria-label="Закрыть">×</button>
+    <h2>Настройки профиля</h2>
+    <form class="form" id="profileForm">
+      <label>Имя <input name="name" maxlength="40"></label>
+      <label>Город <input name="city" maxlength="40"></label>
+      <label>Адрес <input name="address" maxlength="120"></label>
+      <label>Электронная почта <input name="email" type="email" maxlength="80"></label>
+      <label>Телефон <input name="phone" type="tel" pattern="[0-9+()\-\s]{6,20}"></label>
+      <button type="submit" class="btn btn--primary" id="saveProfileBtn">Сохранить</button>
+    </form>
+  </dialog>
+
+  <!-- Справочное окно -->
+  <dialog class="modal" id="infoModal">
+    <button type="button" class="modal__close" data-close aria-label="Закрыть">×</button>
+    <h2 id="infoTitle"></h2>
+    <p class="view__desc" id="infoText"></p>
+  </dialog>
+
+  <!-- Нижняя навигация -->
+  <nav class="bottom-nav" aria-label="Разделы">
+    <button type="button" class="bottom-nav__item" data-tab="search">
+      <span class="bottom-nav__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.500 16.500 4.500 4.500"/></svg></span>
+      <span>Поиск</span>
+    </button>
+    <button type="button" class="bottom-nav__item" data-tab="favorites">
+      <span class="bottom-nav__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.800-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.200 12 20 12 20z"/></svg></span>
+      <span>Избранное</span>
+      <span class="bottom-nav__badge" id="favCount">0</span>
+    </button>
+    <button type="button" class="bottom-nav__item" data-tab="add">
+      <span class="bottom-nav__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v8H4zM4 16h9M4 20h9M18 15v6M15 18h6"/></svg></span>
+      <span>Объявления</span>
+    </button>
+    <button type="button" class="bottom-nav__item" data-tab="messages">
+      <span class="bottom-nav__icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 3.100 9 7s-4 7-9 7c-1 0-2-.100-2.900-.400L5 20l1-4c-1.900-1.300-3-3-3-5 0-3.900 4-7 9-7z"/></svg></span>
+      <span>Сообщения</span>
+    </button>
+    <button type="button" class="bottom-nav__item" data-tab="profile">
+      <span class="bottom-nav__icon" aria-hidden="true"><img class="nav-avatar" src="logo.jpg" alt=""></span>
+      <span>Профиль</span>
+    </button>
+  </nav>
 
   <script src="script.js"></script>
 </body>
